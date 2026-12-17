@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mochammad Wibowo Assariy — Software Engineer</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Konfigurasi Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        stone: {
+                            50: '#FAFAFA',
+                            100: '#F4F4F5',
+                            200: '#E4E4E7',
+                            300: '#D4D4D8',
+                            400: '#A1A1AA',
+                            500: '#71717A',
+                            600: '#52525B',
+                            700: '#3F3F46',
+                            800: '#27272A',
+                            900: '#18181B',
+                            950: '#09090B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Pola Grid Arsitektural Halus */
+        .bg-grid-pattern {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(113, 113, 122, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(113, 113, 122, 0.06) 1px, transparent 1px);
+        }
+        .dark .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        }
+
+        /* Animasi Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4D4D8;
+            border-radius: 9999px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #3F3F46;
+        }
+
+        /* Gaya Cetak / Ekspor PDF — Kertas A4 */
+        @page {
+            size: A4 portrait;
+            margin: 14mm;
+        }
+        @media print {
+            /* Paksa semua konten reveal terlihat penuh */
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            /* Sembunyikan elemen non-cetak */
+            .no-print,
+            #project-modal,
+            #toast {
+                display: none !important;
+            }
+            html, body {
+                background: #ffffff !important;
+                color: #18181b !important;
+            }
+            /* Header tetap tampil tapi tanpa tombol aksi & nav */
+            header {
+                position: static !important;
+                backdrop-filter: none !important;
+                background: #ffffff !important;
+                border-bottom: 1px solid #e4e4e7 !important;
+            }
+            .bg-grid-pattern {
+                background-image: none !important;
+            }
+            /* Gambar tidak boleh melebihi lebar halaman */
+            img {
+                max-width: 100% !important;
+                height: auto !important;
+            }
+            /* Pertahankan warna & background seperti di layar */
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            /* Hindari pemotongan kartu di tengah halaman */
+            article, figure, .project-card {
+                break-inside: avoid;
+            }
+            a {
+                text-decoration: none;
+                color: inherit;
+            }
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100 font-sans antialiased selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300 transition-colors duration-300">
+
+    <!-- Navigasi Utama (Sticky Glassmorphism) -->
+    <header class="sticky top-0 z-40 w-full bg-stone-50/80 dark:bg-stone-950/80 backdrop-blur-md border-b border-stone-200/70 dark:border-stone-800/80 transition-colors duration-300">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+            <!-- Brand / Monogram -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-8 h-8 rounded-lg bg-stone-900 dark:bg-white text-white dark:text-stone-950 flex items-center justify-center font-mono text-sm font-semibold tracking-tighter group-hover:scale-105 transition-transform">
+                    <span data-editable="brand-initials">MW</span>
+                </div>
+                <span class="font-semibold text-sm tracking-tight hidden sm:inline-block" data-editable="brand-name">Mochammad Wibowo Assariy</span>
+            </a>
+
+            <!-- Link Navigasi Desktop -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-500 dark:text-stone-400 no-print">
+                <a href="#tentang" class="hover:text-stone-900 dark:hover:text-white transition-colors">Tentang</a>
+                <a href="#proyek" class="hover:text-stone-900 dark:hover:text-white transition-colors">Proyek</a>
+                <a href="#keahlian" class="hover:text-stone-900 dark:hover:text-white transition-colors">Keahlian</a>
+                <a href="#pengalaman" class="hover:text-stone-900 dark:hover:text-white transition-colors">Pengalaman</a>
+                <a href="#pencapaian" class="hover:text-stone-900 dark:hover:text-white transition-colors">Pencapaian</a>
+                <a href="#dokumentasi" class="hover:text-stone-900 dark:hover:text-white transition-colors">Dokumentasi</a>
+                <a href="#kontak" class="hover:text-stone-900 dark:hover:text-white transition-colors">Kontak</a>
+            </nav>
+
+            <!-- Aksi Kanan: PDF, Dark Mode & Menu Mobile -->
+            <div class="flex items-center gap-2 no-print">
+                <button onclick="exportPDF()" class="p-2 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white transition" aria-label="Simpan sebagai PDF" title="Simpan sebagai PDF">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                </button>
+
+                <button id="theme-toggle" onclick="toggleTheme()" class="p-2 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white transition" aria-label="Ubah Tema">
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                </button>
+
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-stone-700 dark:text-stone-300" aria-label="Menu">
+                    <i data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Navigasi Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden no-print border-t border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950 px-5 py-4 space-y-3">
+            <a href="#tentang" onclick="toggleMobileMenu()" class="block text-sm font-medium text-stone-600 dark:text-stone-300 hover:text-stone-900">Tentang</a>
+            <a href="#proyek" onclick="toggleMobileMenu()" class="block text-sm font-medium text-stone-600 dark:text-stone-300 hover:text-stone-900">Proyek</a>
+            <a href="#keahlian" onclick="toggleMobileMenu()" class="block text-sm font-medium text-stone-600 dark:text-stone-300 hover:text-stone-900">Keahlian</a>
+            <a href="#pengalaman" onclick="toggleMobileMenu()" class="block text-sm font-medium text-stone-600 dark:text-stone-300 hover:text-stone-900">Pengalaman</a>
+            <a href="#pencapaian" onclick="toggleMobileMenu()" class="block text-sm font-medium text-stone-600 dark:text-stone-300 hover:text-stone-900">Pencapaian</a>
+            <a href="#dokumentasi" onclick="toggleMobileMenu()" class="block text-sm font-medium text-stone-600 dark:text-stone-300 hover:text-stone-900">Dokumentasi</a>
+            <a href="#kontak" onclick="toggleMobileMenu()" class="block text-sm font-medium text-stone-600 dark:text-stone-300 hover:text-stone-900">Kontak</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section id="tentang" class="relative overflow-hidden bg-grid-pattern border-b border-stone-200/70 dark:border-stone-800/80">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8 pt-16 pb-20 sm:pt-24 sm:pb-28">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Kolom Teks Utama -->
+                    <div class="lg:col-span-7 space-y-6 reveal active">
+                        <!-- Status Badge -->
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 shadow-2xs">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            <span class="text-xs font-medium text-stone-600 dark:text-stone-300" data-editable="hero-badge">Siswa Software Engineering, IDN Boarding School • Tersedia untuk Magang & Proyek</span>
+                        </div>
+
+                        <!-- Headline -->
+                        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-stone-900 dark:text-white leading-[1.15]">
+                            <span data-editable="hero-greeting">Halo, saya Mochammad Wibowo Assariy.</span><br>
+                            <span class="text-stone-400 dark:text-stone-500 font-semibold" data-editable="hero-role">Software Engineer.</span>
+                        </h1>
+
+                        <!-- Deskripsi Singkat -->
+                        <p class="text-base sm:text-lg text-stone-600 dark:text-stone-400 leading-relaxed max-w-xl" data-editable="hero-bio">
+                            Pelajar <span class="text-stone-900 dark:text-stone-200 font-medium">Software Engineering</span> di <span class="text-stone-900 dark:text-stone-200 font-medium">IDN Boarding School</span> (angkatan 2024) yang berfokus pada pengembangan aplikasi web dengan <span class="text-stone-900 dark:text-stone-200 font-medium">Laravel & integrasi API</span>, serta IoT & robotics dengan <span class="text-stone-900 dark:text-stone-200 font-medium">ESP32 dan Micro:bit</span>.
+                        </p>
+
+                        <!-- CTA Buttons -->
+                        <div class="pt-2 flex flex-wrap items-center gap-3.5">
+                            <a href="#proyek" class="px-5 py-3 rounded-xl bg-stone-900 dark:bg-white text-white dark:text-stone-950 text-sm font-medium hover:bg-stone-800 dark:hover:bg-stone-200 transition flex items-center gap-2 shadow-sm">
+                                <span>Lihat Proyek</span>
+                                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                            </a>
+                            <a href="#kontak" class="px-5 py-3 rounded-xl bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 text-sm font-medium border border-stone-200 dark:border-stone-800 hover:border-stone-300 dark:hover:border-stone-700 transition">
+                                Hubungi Saya
+                            </a>
+                        </div>
+
+                        <!-- Meta Info Ringkas -->
+                        <div class="pt-6 border-t border-stone-200/80 dark:border-stone-800/80 flex flex-wrap items-center gap-6 text-xs font-mono text-stone-500 dark:text-stone-400">
+                            <div class="flex items-center gap-1.5">
+                                <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-stone-400"></i>
+                                <span data-editable="hero-location">West Java, Indonesia • IDN Boarding School</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <i data-lucide="code-2" class="w-3.5 h-3.5 text-stone-400"></i>
+                                <span data-editable="hero-stack-summary">Laravel • API Integration • ESP32 & Micro:bit</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Elemen Visual Minimalis (Arsitektur Kode & Sistem) -->
+                    <div class="lg:col-span-5 reveal active">
+                        <div class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 p-5 shadow-sm">
+                            <!-- Header Window Minimalis -->
+                            <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-stone-100 dark:border-stone-800">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-stone-300 dark:bg-stone-700"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-stone-300 dark:bg-stone-700"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-stone-300 dark:bg-stone-700"></span>
+                                </div>
+                                <span class="text-[11px] font-mono text-stone-400">ArchitectureService.php</span>
+                            </div>
+
+                            <!-- Potongan Kode Estetik -->
+                            <pre class="font-mono text-xs leading-relaxed text-stone-600 dark:text-stone-300 overflow-x-auto"><code><span class="text-stone-400">// Stack & Arsitektur Utama</span>
+<span class="text-emerald-600 dark:text-emerald-400">final readonly class</span> <span class="font-semibold text-stone-900 dark:text-white">DeveloperProfile</span>
+{
+    <span class="text-emerald-600 dark:text-emerald-400">public function</span> <span class="text-indigo-600 dark:text-indigo-400">stack</span>(): <span class="text-stone-500">array</span>
+    {
+        <span class="text-emerald-600 dark:text-emerald-400">return</span> [
+            <span class="text-amber-600 dark:text-amber-400">'web'</span>       => <span class="text-stone-500">'Laravel & REST API Integration'</span>,
+            <span class="text-amber-600 dark:text-amber-400">'iot'</span>       => <span class="text-stone-500">'ESP32, ESP8266 & Micro:bit'</span>,
+            <span class="text-amber-600 dark:text-amber-400">'database'</span>  => <span class="text-stone-500">'MySQL'</span>,
+            <span class="text-amber-600 dark:text-amber-400">'tools'</span>     => <span class="text-stone-500">'Git, GitHub & Nomokit'</span>,
+        ];
+    }
+}</code></pre>
+
+                            <!-- Metrik Ringkas di Bawah Kartu -->
+                            <div class="mt-5 pt-4 border-t border-stone-100 dark:border-stone-800 grid grid-cols-3 gap-2 text-center">
+                                <div class="p-2 rounded-xl bg-stone-50 dark:bg-stone-950/60">
+                                    <div class="text-base font-bold text-stone-900 dark:text-white" data-editable="stat-1-val">30+</div>
+                                    <div class="text-[11px] text-stone-500" data-editable="stat-1-label">Siswa Terlatih</div>
+                                </div>
+                                <div class="p-2 rounded-xl bg-stone-50 dark:bg-stone-950/60">
+                                    <div class="text-base font-bold text-stone-900 dark:text-white" data-editable="stat-2-val">Laravel</div>
+                                    <div class="text-[11px] text-stone-500" data-editable="stat-2-label">Web Development</div>
+                                </div>
+                                <div class="p-2 rounded-xl bg-stone-50 dark:bg-stone-950/60">
+                                    <div class="text-base font-bold text-emerald-600 dark:text-emerald-400" data-editable="stat-3-val">IDN BS</div>
+                                    <div class="text-[11px] text-stone-500" data-editable="stat-3-label">Software Engineering</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SELECTED PROJECTS (PROYEK PILIHAN) -->
+        <section id="proyek" class="py-20 sm:py-24 border-b border-stone-200/70 dark:border-stone-800/80">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8">
+                
+                <!-- Header Bagian + Filter Tabs -->
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 reveal">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-medium">01 / Karya Terpilih</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1.5 text-stone-900 dark:text-white" data-editable="projects-heading">Proyek Pilihan</h2>
+                        <p class="text-sm text-stone-500 dark:text-stone-400 mt-1" data-editable="projects-subheading">Klik pada kartu proyek untuk melihat studi kasus & arsitektur sistem.</p>
+                    </div>
+
+                    <!-- Tab Filter -->
+                    <div class="inline-flex flex-wrap gap-1.5 p-1 rounded-xl bg-stone-100 dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 self-start">
+                        <button onclick="filterProjects('all', this)" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-stone-800 text-stone-900 dark:text-white shadow-2xs transition">
+                            Semua
+                        </button>
+                        <button onclick="filterProjects('ecommerce', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white transition">
+                            E-Commerce
+                        </button>
+                        <button onclick="filterProjects('fullstack', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white transition">
+                            Fullstack & Cloud
+                        </button>
+                        <button onclick="filterProjects('interactive', this)" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white transition">
+                            Web Interaktif
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid Proyek -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7">
+                    
+                    <!-- PROYEK 1: E-Commerce & Integrasi Ongkir Multi-Kurir -->
+                    <article data-category="ecommerce" onclick="openProjectModal(0)" class="project-card group cursor-pointer rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 overflow-hidden hover:border-stone-300 dark:hover:border-stone-700 hover:shadow-lg hover:shadow-stone-200/40 dark:hover:shadow-none transition-all duration-300 flex flex-col reveal">
+                        <!-- Bespoke UI Mockup Preview -->
+                        <div class="h-52 bg-gradient-to-br from-stone-100 via-stone-50 to-emerald-50/40 dark:from-stone-950 dark:via-stone-900 dark:to-emerald-950/20 p-6 border-b border-stone-100 dark:border-stone-800 relative overflow-hidden flex items-center justify-center">
+                            <div class="w-full max-w-[290px] rounded-xl bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-700/80 p-3.5 shadow-sm group-hover:-translate-y-1 transition-transform duration-300">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60">Multi-Kurir API</span>
+                                    <span class="text-[10px] font-mono text-stone-400">200+ Users</span>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between p-2 rounded-lg bg-stone-50 dark:bg-stone-800/70 text-[11px]">
+                                        <span class="font-medium text-stone-700 dark:text-stone-200">J&T Express / Pos Indonesia</span>
+                                        <span class="font-mono font-semibold text-stone-900 dark:text-white">Real-time</span>
+                                    </div>
+                                    <div class="flex items-center justify-between p-2 rounded-lg border border-emerald-500/40 bg-emerald-50/30 dark:bg-emerald-950/20 text-[11px]">
+                                        <span class="font-medium text-emerald-800 dark:text-emerald-300">Indah Cargo & Baraka</span>
+                                        <span class="font-mono font-semibold text-emerald-700 dark:text-emerald-400">Kargo Aktif</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Konten Kartu -->
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-4">
+                                    <h3 class="text-lg font-semibold text-stone-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors" data-editable="proj-1-title">
+                                        Platform E-Commerce & Kalkulator Ongkir Multi-Kurir
+                                    </h3>
+                                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-stone-400 group-hover:text-stone-900 dark:group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0 mt-1"></i>
+                                </div>
+                                <p class="text-sm text-stone-600 dark:text-stone-400 mt-2.5 leading-relaxed" data-editable="proj-1-desc">
+                                    Platform toko online berbasis Laravel & Filament yang melayani 200+ pengguna aktif dengan integrasi kalkulasi ongkos kirim otomatis via RajaOngkir API, J&T, Pos Indonesia, Indah Cargo, dan Baraka.
+                                </p>
+                            </div>
+
+                            <div class="mt-6 pt-4 border-t border-stone-100 dark:border-stone-800/80 flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Laravel</span>
+                                    <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Filament</span>
+                                    <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">RajaOngkir API</span>
+                                </div>
+                                <span class="text-xs font-medium text-stone-400 group-hover:text-stone-700 dark:group-hover:text-stone-200 transition-colors">Studi Kasus →</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- PROYEK 2: Ragella Web (Wasmer & TiDB Cloud Serverless) -->
+                    <article data-category="fullstack" onclick="openProjectModal(1)" class="project-card group cursor-pointer rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 overflow-hidden hover:border-stone-300 dark:hover:border-stone-700 hover:shadow-lg hover:shadow-stone-200/40 dark:hover:shadow-none transition-all duration-300 flex flex-col reveal">
+                        <!-- Bespoke UI Mockup Preview -->
+                        <div class="h-52 bg-gradient-to-br from-stone-100 via-stone-50 to-indigo-50/40 dark:from-stone-950 dark:via-stone-900 dark:to-indigo-950/20 p-6 border-b border-stone-100 dark:border-stone-800 relative overflow-hidden flex items-center justify-center">
+                            <div class="w-full max-w-[290px] rounded-xl bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-700/80 p-3.5 shadow-sm group-hover:-translate-y-1 transition-transform duration-300">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-[10px] font-mono text-stone-500">Ragella Cloud Stack</span>
+                                    <span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300">Wasmer Edge</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2 mb-2.5">
+                                    <div class="p-2 rounded-lg bg-stone-50 dark:bg-stone-800/70">
+                                        <div class="text-[9px] text-stone-400">Database Cluster</div>
+                                        <div class="text-xs font-bold text-stone-900 dark:text-white mt-0.5">TiDB Serverless</div>
+                                    </div>
+                                    <div class="p-2 rounded-lg bg-stone-50 dark:bg-stone-800/70">
+                                        <div class="text-[9px] text-stone-400">Admin Panel</div>
+                                        <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400 mt-0.5">Filament PHP</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between text-[10px] font-mono text-emerald-600 dark:text-emerald-400 pt-1">
+                                    <span>● SSL / TLS Connected</span>
+                                    <span>PHP 8.4</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Konten Kartu -->
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-4">
+                                    <h3 class="text-lg font-semibold text-stone-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors" data-editable="proj-2-title">
+                                        Ragella Web — Aplikasi Fullstack Laravel & TiDB Cloud
+                                    </h3>
+                                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-stone-400 group-hover:text-stone-900 dark:group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0 mt-1"></i>
+                                </div>
+                                <p class="text-sm text-stone-600 dark:text-stone-400 mt-2.5 leading-relaxed" data-editable="proj-2-desc">
+                                    Aplikasi web fullstack modern yang dibangun dengan Laravel dan panel administrasi Filament, di-deploy di infrastruktur Wasmer dengan database terdistribusi TiDB Cloud Serverless.
+                                </p>
+                            </div>
+
+                            <div class="mt-6 pt-4 border-t border-stone-100 dark:border-stone-800/80 flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Laravel 13</span>
+                                    <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">TiDB Cloud</span>
+                                    <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Wasmer</span>
+                                </div>
+                                <span class="text-xs font-medium text-stone-400 group-hover:text-stone-700 dark:group-hover:text-stone-200 transition-colors">Studi Kasus →</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- PROYEK 3: Interactive Internship Motivation Letter & Presentation Website -->
+                    <article data-category="interactive" onclick="openProjectModal(2)" class="project-card md:col-span-2 group cursor-pointer rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 overflow-hidden hover:border-stone-300 dark:hover:border-stone-700 hover:shadow-lg hover:shadow-stone-200/40 dark:hover:shadow-none transition-all duration-300 flex flex-col md:flex-row reveal">
+                        <!-- Bespoke UI Mockup Preview -->
+                        <div class="md:w-2/5 h-52 md:h-auto bg-gradient-to-br from-stone-100 via-stone-50 to-amber-50/40 dark:from-stone-950 dark:via-stone-900 dark:to-amber-950/15 p-6 border-b md:border-b-0 md:border-r border-stone-100 dark:border-stone-800 relative overflow-hidden flex items-center justify-center">
+                            <div class="w-full max-w-[290px] rounded-xl bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-700/80 p-3.5 shadow-sm group-hover:-translate-y-1 transition-transform duration-300">
+                                <div class="flex items-center justify-between mb-2.5">
+                                    <span class="text-[10px] font-mono text-stone-500">Pitch Deck Interaktif</span>
+                                    <span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Laravel Intern</span>
+                                </div>
+                                <div class="p-2.5 rounded-lg bg-stone-50 dark:bg-stone-800/70 font-mono text-[10px] text-stone-600 dark:text-stone-300 space-y-1">
+                                    <div>role: <span class="text-stone-900 dark:text-white">"Laravel Web Developer"</span></div>
+                                    <div>format: <span class="text-emerald-600 dark:text-emerald-400">"Interactive Web Slide"</span></div>
+                                    <div>school: <span class="text-stone-500">"IDN Boarding School"</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Konten Kartu -->
+                        <div class="p-6 md:p-8 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-4">
+                                    <h3 class="text-lg sm:text-xl font-semibold text-stone-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors" data-editable="proj-3-title">
+                                        Interactive Internship Motivation Letter & Presentation Website
+                                    </h3>
+                                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-stone-400 group-hover:text-stone-900 dark:group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0 mt-1"></i>
+                                </div>
+                                <p class="text-sm text-stone-600 dark:text-stone-400 mt-2.5 leading-relaxed" data-editable="proj-3-desc">
+                                    Website surat motivasi dan presentasi interaktif yang dirancang khusus untuk melamar posisi magang Laravel Web Developer—menyajikan profil teknis, demo proyek langsung, dan visi kontribusi dalam pengalaman web yang komunikatif.
+                                </p>
+                            </div>
+
+                            <div class="mt-6 pt-4 border-t border-stone-100 dark:border-stone-800/80 flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Interactive UI</span>
+                                    <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Tailwind CSS</span>
+                                    <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">JavaScript</span>
+                                </div>
+                                <span class="text-xs font-medium text-stone-400 group-hover:text-stone-700 dark:group-hover:text-stone-200 transition-colors">Studi Kasus →</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+        <!-- KEAHLIAN / TECH STACK -->
+        <section id="keahlian" class="py-20 sm:py-24 border-b border-stone-200/70 dark:border-stone-800/80">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8">
+                <div class="mb-12 reveal">
+                    <span class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-medium">02 / Keahlian</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1.5 text-stone-900 dark:text-white" data-editable="skills-heading">Tech Stack & Keahlian</h2>
+                    <p class="text-sm text-stone-500 dark:text-stone-400 mt-1" data-editable="skills-subheading">Kemampuan teknis dan soft skill yang saya kembangkan melalui organisasi, pelatihan, dan proyek mandiri.</p>
+                </div>
+
+                <!-- Grid Kategori Keahlian -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                    <!-- Kategori 1: Web Development -->
+                    <div class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 p-6 reveal">
+                        <div class="w-10 h-10 rounded-xl bg-stone-100 dark:bg-stone-800 flex items-center justify-center text-stone-800 dark:text-stone-200 mb-5">
+                            <i data-lucide="code-2" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-base font-semibold text-stone-900 dark:text-white" data-editable="skill-cat-1">Web Development</h3>
+                        <p class="text-xs text-stone-500 dark:text-stone-400 mt-1.5 leading-relaxed">
+                            Pengembangan aplikasi web dan integrasi API untuk kebutuhan bisnis serta program pelatihan digital.
+                        </p>
+                        <div class="mt-5 pt-4 border-t border-stone-100 dark:border-stone-800 flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-stone-50 dark:bg-stone-950 border border-stone-200/80 dark:border-stone-800 text-stone-700 dark:text-stone-300">Laravel</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-stone-50 dark:bg-stone-950 border border-stone-200/80 dark:border-stone-800 text-stone-700 dark:text-stone-300">API Integration</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-stone-50 dark:bg-stone-950 border border-stone-200/80 dark:border-stone-800 text-stone-700 dark:text-stone-300">HTML5 & CSS3</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-stone-50 dark:bg-stone-950 border border-stone-200/80 dark:border-stone-800 text-stone-700 dark:text-stone-300">JavaScript</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-stone-50 dark:bg-stone-950 border border-stone-200/80 dark:border-stone-800 text-stone-700 dark:text-stone-300">Git & GitHub</span>
+                        </div>
+                    </div>
+
+                    <!-- Kategori 2: IoT & Robotics -->
+                    <div class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 p-6 reveal">
+                        <div class="w-10 h-10 rounded-xl bg-stone-100 dark:bg-stone-800 flex items-center justify-center text-stone-800 dark:text-stone-200 mb-5">
+                            <i data-lucide="cpu" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-base font-semibold text-stone-900 dark:text-white" data-editable="skill-cat-2">IoT & Robotics</h3>
+                        <p class="text-xs text-stone-500 dark:text-stone-400 mt-1.5 leading-relaxed">
+                            Perancangan dan pelatihan perangkat IoT serta robotika untuk peserta didik dan komunitas teknis.
+                        </p>
+                        <div class="mt-5 pt-4 border-t border-stone-100 dark:border-stone-800 flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-stone-50 dark:bg-stone-950 border border-stone-200/80 dark:border-stone-800 text-stone-700 dark:text-stone-300">ESP32</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-stone-50 dark:bg-stone-950 border border-stone-200/80 dark:border-stone-800 text-stone-700 dark:text-stone-300">ESP8266</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-stone-50 dark:bg-stone-950 border border-stone-200/80 dark:border-stone-800 text-stone-700 dark:text-stone-300">Micro:bit</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-stone-50 dark:bg-stone-950 border border-stone-200/80 dark:border-stone-800 text-stone-700 dark:text-stone-300">Nomokit</span>
+                        </div>
+                    </div>
+
+                    <!-- Kategori 3: Leadership & Kolaborasi -->
+                    <div class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 p-6 reveal">
+                        <div class="w-10 h-10 rounded-xl bg-stone-100 dark:bg-stone-800 flex items-center justify-center text-stone-800 dark:text-stone-200 mb-5">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-base font-semibold text-stone-900 dark:text-white" data-editable="skill-cat-3">Leadership & Kolaborasi</h3>
+                        <p class="text-xs text-stone-500 dark:text-stone-400 mt-1.5 leading-relaxed">
+                            Kepemimpinan tim, publik speaking, manajemen acara, dan mentoring dalam lingkungan organisasi.
+                        </p>
+                        <div class="mt-5 pt-4 border-t border-stone-100 dark:border-stone-800 flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-stone-50 dark:bg-stone-950 border border-stone-200/80 dark:border-stone-800 text-stone-700 dark:text-stone-300">Team Leadership</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-stone-50 dark:bg-stone-950 border border-stone-200/80 dark:border-stone-800 text-stone-700 dark:text-stone-300">Public Speaking</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-stone-50 dark:bg-stone-950 border border-stone-200/80 dark:border-stone-800 text-stone-700 dark:text-stone-300">Event Management</span>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-stone-50 dark:bg-stone-950 border border-stone-200/80 dark:border-stone-800 text-stone-700 dark:text-stone-300">Mentoring</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE & EDUCATION TIMELINE (PERJALANAN & PENGALAMAN) -->
+        <section id="pengalaman" class="py-20 sm:py-24 border-b border-stone-200/70 dark:border-stone-800/80">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    
+                    <!-- Kolom Kiri: Judul -->
+                    <div class="lg:col-span-4 reveal">
+                        <span class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-medium">03 / Rekam Jejak</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1.5 text-stone-900 dark:text-white" data-editable="exp-heading">Pengalaman & Pendidikan</h2>
+                        <p class="text-sm text-stone-500 dark:text-stone-400 mt-2 leading-relaxed" data-editable="exp-subheading">
+                            Perjalanan saya dalam membangun keahlian software engineering — dari organisasi, pelatihan teknis, hingga pendidikan formal.
+                        </p>
+                    </div>
+
+                    <!-- Kolom Kanan: Timeline Vertikal Minimalis -->
+                    <div class="lg:col-span-8 space-y-8 relative before:absolute before:inset-y-2 before:left-[7px] before:w-[1.5px] before:bg-stone-200 dark:before:bg-stone-800 reveal">
+                        
+                        <!-- Item 0: Volunteer Instructor SMK Assa'adah -->
+                        <div class="relative pl-8">
+                            <span class="absolute left-0 top-1.5 w-4 h-4 rounded-full bg-stone-50 dark:bg-stone-950 border-2 border-emerald-500"></span>
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <h3 class="text-base font-semibold text-stone-900 dark:text-white" data-editable="exp-6-role">Volunteer Instructor (IDN Mengajar Program)</h3>
+                                <span class="text-xs font-mono text-stone-500 dark:text-stone-400 bg-stone-100 dark:bg-stone-900 px-2.5 py-0.5 rounded-md self-start" data-editable="exp-6-period">Oktober 2025</span>
+                            </div>
+                            <div class="text-sm font-medium text-stone-600 dark:text-stone-300 mt-0.5" data-editable="exp-6-company">SMK Assa'adah Bungah Gersik</div>
+                            <p class="text-sm text-stone-500 dark:text-stone-400 mt-2 leading-relaxed" data-editable="exp-6-desc">
+                                Mengajar pemrograman dan pengembangan web kepada siswa SMK Assa'adah melalui program relawan IDN Mengajar.
+                            </p>
+                        </div>
+
+                        <!-- Item 1: Volunteer Web Development Instructor -->
+                        <div class="relative pl-8">
+                            <span class="absolute left-0 top-1.5 w-4 h-4 rounded-full bg-stone-50 dark:bg-stone-950 border-2 border-emerald-500"></span>
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <h3 class="text-base font-semibold text-stone-900 dark:text-white" data-editable="exp-1-role">Volunteer Web Development Instructor (IDN Mengajar)</h3>
+                                <span class="text-xs font-mono text-stone-500 dark:text-stone-400 bg-stone-100 dark:bg-stone-900 px-2.5 py-0.5 rounded-md self-start" data-editable="exp-1-period">September 2025</span>
+                            </div>
+                            <div class="text-sm font-medium text-stone-600 dark:text-stone-300 mt-0.5" data-editable="exp-1-company">SMPN 10 Bandung</div>
+                            <p class="text-sm text-stone-500 dark:text-stone-400 mt-2 leading-relaxed" data-editable="exp-1-desc">
+                                Memberikan pelatihan langsung Frontend Web Development menggunakan HTML5 dan CSS3 kepada 30+ siswa SMP, memandu mereka membangun website/landing page personal responsif pertama dari nol.
+                            </p>
+                        </div>
+
+                        <!-- Item 2: Leader of ISSC Batch 3 -->
+                        <div class="relative pl-8">
+                            <span class="absolute left-0 top-1.5 w-4 h-4 rounded-full bg-stone-50 dark:bg-stone-950 border-2 border-emerald-500"></span>
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <h3 class="text-base font-semibold text-stone-900 dark:text-white" data-editable="exp-2-role">Leader of ISSC Batch 3</h3>
+                                <span class="text-xs font-mono text-stone-500 dark:text-stone-400 bg-stone-100 dark:bg-stone-900 px-2.5 py-0.5 rounded-md self-start" data-editable="exp-2-period">Februari 2025 — Sekarang</span>
+                            </div>
+                            <div class="text-sm font-medium text-stone-600 dark:text-stone-300 mt-0.5" data-editable="exp-2-company">IDN Boarding School</div>
+                            <p class="text-sm text-stone-500 dark:text-stone-400 mt-2 leading-relaxed" data-editable="exp-2-desc">
+                                Memimpin dan mengelola tim beranggotakan 10 orang dari berbagai divisi, membangun lingkungan kolaboratif untuk mencapai tujuan organisasi.
+                            </p>
+                        </div>
+
+                        <!-- Item 3: IoT & Robotics Trainer -->
+                        <div class="relative pl-8">
+                            <span class="absolute left-0 top-1.5 w-4 h-4 rounded-full bg-stone-50 dark:bg-stone-950 border-2 border-stone-300 dark:border-stone-700"></span>
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <h3 class="text-base font-semibold text-stone-900 dark:text-white" data-editable="exp-3-role">IoT & Robotics Trainer (Intensive Program)</h3>
+                                <span class="text-xs font-mono text-stone-500 dark:text-stone-400 bg-stone-100 dark:bg-stone-900 px-2.5 py-0.5 rounded-md self-start" data-editable="exp-3-period">Desember 2023</span>
+                            </div>
+                            <div class="text-sm font-medium text-stone-600 dark:text-stone-300 mt-0.5" data-editable="exp-3-company">IDN Boarding School</div>
+                            <p class="text-sm text-stone-500 dark:text-stone-400 mt-2 leading-relaxed" data-editable="exp-3-desc">
+                                Menyampaikan kurikulum pelatihan teknis intensif 1 minggu tentang IoT dan Robotics kepada 20+ siswa — mencakup ESP32, ESP8266, Micro:bit, dan Nomokit — dengan 100% peserta berhasil membangun prototipe fungsional.
+                            </p>
+                        </div>
+
+                        <!-- Item 4: Leader of ISSC Batch 1 -->
+                        <div class="relative pl-8">
+                            <span class="absolute left-0 top-1.5 w-4 h-4 rounded-full bg-stone-50 dark:bg-stone-950 border-2 border-stone-300 dark:border-stone-700"></span>
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <h3 class="text-base font-semibold text-stone-900 dark:text-white" data-editable="exp-4-role">Leader of ISSC Batch 1</h3>
+                                <span class="text-xs font-mono text-stone-500 dark:text-stone-400 bg-stone-100 dark:bg-stone-900 px-2.5 py-0.5 rounded-md self-start" data-editable="exp-4-period">Maret 2022 — Maret 2023</span>
+                            </div>
+                            <div class="text-sm font-medium text-stone-600 dark:text-stone-300 mt-0.5" data-editable="exp-4-company">IDN Boarding School</div>
+                            <p class="text-sm text-stone-500 dark:text-stone-400 mt-2 leading-relaxed" data-editable="exp-4-desc">
+                                Memimpin dan mengelola tim beranggotakan 10 orang dari berbagai divisi selama satu tahun kepemimpinan organisasi.
+                            </p>
+                        </div>
+
+                        <!-- Item 5: Volunteer Instructor -->
+                        <div class="relative pl-8">
+                            <span class="absolute left-0 top-1.5 w-4 h-4 rounded-full bg-stone-50 dark:bg-stone-950 border-2 border-stone-300 dark:border-stone-700"></span>
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <h3 class="text-base font-semibold text-stone-900 dark:text-white" data-editable="exp-5-role">Volunteer Instructor (IDN Mengajar Program)</h3>
+                                <span class="text-xs font-mono text-stone-500 dark:text-stone-400 bg-stone-100 dark:bg-stone-900 px-2.5 py-0.5 rounded-md self-start" data-editable="exp-5-period">November 2022</span>
+                            </div>
+                            <div class="text-sm font-medium text-stone-600 dark:text-stone-300 mt-0.5" data-editable="exp-5-company">Ponpes Darul Fitrah Sukoharjo</div>
+                            <p class="text-sm text-stone-500 dark:text-stone-400 mt-2 leading-relaxed" data-editable="exp-5-desc">
+                                Mengajar pemrograman dan dasar-dasar teknologi kepada santri melalui program relawan IDN Mengajar.
+                            </p>
+                        </div>
+
+                        <!-- Item 6: Pendidikan SMA/SMK -->
+                        <div class="relative pl-8">
+                            <span class="absolute left-0 top-1.5 w-4 h-4 rounded-full bg-stone-50 dark:bg-stone-950 border-2 border-stone-300 dark:border-stone-700"></span>
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <h3 class="text-base font-semibold text-stone-900 dark:text-white" data-editable="edu-1-degree">Senior High School — Software Engineering</h3>
+                                <span class="text-xs font-mono text-stone-500 dark:text-stone-400 bg-stone-100 dark:bg-stone-900 px-2.5 py-0.5 rounded-md self-start" data-editable="edu-1-period">Juli 2024 — Sekarang</span>
+                            </div>
+                            <div class="text-sm font-medium text-stone-600 dark:text-stone-300 mt-0.5" data-editable="edu-1-univ">IDN Boarding School</div>
+                            <p class="text-sm text-stone-500 dark:text-stone-400 mt-2 leading-relaxed" data-editable="edu-1-desc">
+                                Mendalami rekayasa perangkat lunak, pengembangan aplikasi web, IoT & robotics, serta praktik terbaik industri teknologi.
+                            </p>
+                        </div>
+
+                        <!-- Item 7: Pendidikan SMP -->
+                        <div class="relative pl-8">
+                            <span class="absolute left-0 top-1.5 w-4 h-4 rounded-full bg-stone-50 dark:bg-stone-950 border-2 border-stone-300 dark:border-stone-700"></span>
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                                <h3 class="text-base font-semibold text-stone-900 dark:text-white" data-editable="edu-2-degree">Junior High School</h3>
+                                <span class="text-xs font-mono text-stone-500 dark:text-stone-400 bg-stone-100 dark:bg-stone-900 px-2.5 py-0.5 rounded-md self-start" data-editable="edu-2-period">Juni 2021 — Mei 2024</span>
+                            </div>
+                            <div class="text-sm font-medium text-stone-600 dark:text-stone-300 mt-0.5" data-editable="edu-2-univ">IDN Boarding School</div>
+                            <p class="text-sm text-stone-500 dark:text-stone-400 mt-2 leading-relaxed" data-editable="edu-2-desc">
+                                Menyelesaikan pendidikan menengah pertama dengan fokus pada fondasi sains, teknologi, dan pengembangan diri.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACHIEVEMENT SECTION (PENCAPAIAN) -->
+        <section id="pencapaian" class="py-20 sm:py-24 border-b border-stone-200/70 dark:border-stone-800/80">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8">
+                <div class="mb-12 reveal">
+                    <span class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-medium">04 / Pencapaian</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1.5 text-stone-900 dark:text-white" data-editable="ach-heading">Achievement</h2>
+                    <p class="text-sm text-stone-500 dark:text-stone-400 mt-1" data-editable="ach-subheading">Penghargaan dan prestasi yang diraih melalui kompetisi, organisasi, dan perjalanan pendidikan.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                    <!-- Achievement 1 -->
+                    <div class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 p-6 reveal">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/60 dark:border-emerald-800/60 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
+                                <i data-lucide="trophy" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-mono text-stone-500 dark:text-stone-400 bg-stone-100 dark:bg-stone-900 px-2.5 py-0.5 rounded-md" data-editable="ach-1-period">2023</span>
+                        </div>
+                        <h3 class="text-base font-semibold text-stone-900 dark:text-white mt-4" data-editable="ach-1-title">Juara 3 — National Game Development Competition</h3>
+                        <div class="text-sm font-medium text-stone-600 dark:text-stone-300 mt-0.5" data-editable="ach-1-org">Scratch Olympiad</div>
+                        <p class="text-sm text-stone-500 dark:text-stone-400 mt-2 leading-relaxed" data-editable="ach-1-desc">
+                            Meraih juara 3 dalam kompetisi pengembangan game nasional Scratch Olympiad 2023.
+                        </p>
+                    </div>
+
+                    <!-- Achievement 2 -->
+                    <div class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 p-6 reveal">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/60 dark:border-emerald-800/60 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
+                                <i data-lucide="award" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-mono text-stone-500 dark:text-stone-400 bg-stone-100 dark:bg-stone-900 px-2.5 py-0.5 rounded-md" data-editable="ach-2-period">2023</span>
+                        </div>
+                        <h3 class="text-base font-semibold text-stone-900 dark:text-white mt-4" data-editable="ach-2-title">Excellent Team Award — International Robotic Competition</h3>
+                        <div class="text-sm font-medium text-stone-600 dark:text-stone-300 mt-0.5" data-editable="ach-2-org">KRON — Kontes Robot Nusantara</div>
+                        <p class="text-sm text-stone-500 dark:text-stone-400 mt-2 leading-relaxed" data-editable="ach-2-desc">
+                            Menerima Excellent Team Award pada kompetisi robot internasional yang diselenggarakan oleh KRON (Kontes Robot Nusantara).
+                        </p>
+                    </div>
+
+                    <!-- Achievement 3 -->
+                    <div class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 p-6 reveal">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/60 dark:border-emerald-800/60 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
+                                <i data-lucide="medal" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-mono text-stone-500 dark:text-stone-400 bg-stone-100 dark:bg-stone-900 px-2.5 py-0.5 rounded-md" data-editable="ach-3-period">2024</span>
+                        </div>
+                        <h3 class="text-base font-semibold text-stone-900 dark:text-white mt-4" data-editable="ach-3-title">Lulusan SMP IDN Boarding School Solo — Siswa Terbaik</h3>
+                        <div class="text-sm font-medium text-stone-600 dark:text-stone-300 mt-0.5" data-editable="ach-3-org">IDN Boarding School Solo</div>
+                        <p class="text-sm text-stone-500 dark:text-stone-400 mt-2 leading-relaxed" data-editable="ach-3-desc">
+                            Dinobatkan sebagai siswa terbaik saat kelulusan SMP IDN Boarding School Solo.
+                        </p>
+                    </div>
+
+                    <!-- Achievement 4 -->
+                    <div class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 p-6 reveal">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/60 dark:border-emerald-800/60 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
+                                <i data-lucide="star" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-xs font-mono text-stone-500 dark:text-stone-400 bg-stone-100 dark:bg-stone-900 px-2.5 py-0.5 rounded-md" data-editable="ach-4-period">2024</span>
+                        </div>
+                        <h3 class="text-base font-semibold text-stone-900 dark:text-white mt-4" data-editable="ach-4-title">Lulusan SMP IDN Boarding School Solo — Siswa dengan IT Terbaik</h3>
+                        <div class="text-sm font-medium text-stone-600 dark:text-stone-300 mt-0.5" data-editable="ach-4-org">IDN Boarding School Solo</div>
+                        <p class="text-sm text-stone-500 dark:text-stone-400 mt-2 leading-relaxed" data-editable="ach-4-desc">
+                            Terpilih sebagai siswa dengan prestasi IT terbaik saat kelulusan SMP IDN Boarding School Solo.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- DOKUMENTASI SECTION (GALERI DOKUMENTASI) -->
+        <section id="dokumentasi" class="py-20 sm:py-24 border-b border-stone-200/70 dark:border-stone-800/80">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8">
+                <div class="mb-12 reveal">
+                    <span class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-medium">05 / Dokumentasi</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1.5 text-stone-900 dark:text-white" data-editable="docs-heading">Dokumentasi</h2>
+                    <p class="text-sm text-stone-500 dark:text-stone-400 mt-1" data-editable="docs-subheading">Dokumentasi kegiatan mengajar, kompetisi, penghargaan, dan proyek yang pernah saya kerjakan.</p>
+                </div>
+
+                <div class="columns-1 sm:columns-2 lg:columns-3 gap-6">
+
+                    <!-- Dokumentasi 1 -->
+                    <figure class="mb-6 break-inside-avoid rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 overflow-hidden reveal">
+                        <div class="bg-stone-100 dark:bg-stone-950">
+                            <img src="dokumentasi/IDN%20Mengajar%20Bandung.jpg" alt="IDN Mengajar Bandung" class="w-full h-auto block hover:scale-[1.02] transition-transform duration-500">
+                        </div>
+                        <figcaption class="p-5">
+                            <h3 class="text-sm font-semibold text-stone-900 dark:text-white" data-editable="doc-1-title">IDN Mengajar Bandung</h3>
+                            <p class="text-xs text-stone-500 dark:text-stone-400 mt-1.5 leading-relaxed" data-editable="doc-1-desc">Sesi mengajar Frontend Web Development (HTML5 & CSS3) kepada 30+ siswa SMPN 10 Bandung.</p>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Dokumentasi 2 -->
+                    <figure class="mb-6 break-inside-avoid rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 overflow-hidden reveal">
+                        <div class="bg-stone-100 dark:bg-stone-950">
+                            <img src="dokumentasi/IDN%20Mengajar%20Gresik.jpg" alt="IDN Mengajar Gresik" class="w-full h-auto block hover:scale-[1.02] transition-transform duration-500">
+                        </div>
+                        <figcaption class="p-5">
+                            <h3 class="text-sm font-semibold text-stone-900 dark:text-white" data-editable="doc-2-title">IDN Mengajar Gresik</h3>
+                            <p class="text-xs text-stone-500 dark:text-stone-400 mt-1.5 leading-relaxed" data-editable="doc-2-desc">Kegiatan mengajar pemrograman di SMK Assa'adah Bungah Gersik.</p>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Dokumentasi 3 -->
+                    <figure class="mb-6 break-inside-avoid rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 overflow-hidden reveal">
+                        <div class="bg-stone-100 dark:bg-stone-950">
+                            <img src="dokumentasi/KRON%20Excellent%20Award.png" alt="KRON Excellent Award" class="w-full h-auto block hover:scale-[1.02] transition-transform duration-500">
+                        </div>
+                        <figcaption class="p-5">
+                            <h3 class="text-sm font-semibold text-stone-900 dark:text-white" data-editable="doc-3-title">KRON Excellent Team Award</h3>
+                            <p class="text-xs text-stone-500 dark:text-stone-400 mt-1.5 leading-relaxed" data-editable="doc-3-desc">Penghargaan Excellent Team Award pada International Robotic Competition KRON 2023.</p>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Dokumentasi 4 -->
+                    <figure class="mb-6 break-inside-avoid rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 overflow-hidden reveal">
+                        <div class="bg-stone-100 dark:bg-stone-950">
+                            <img src="dokumentasi/Maelani%20Collection%20-%20Koleksi%20Pilihan%20untuk%20Muslimah.png" alt="Maelani Collection" class="w-full h-auto block hover:scale-[1.02] transition-transform duration-500">
+                        </div>
+                        <figcaption class="p-5">
+                            <h3 class="text-sm font-semibold text-stone-900 dark:text-white" data-editable="doc-4-title">Maelani Collection</h3>
+                            <p class="text-xs text-stone-500 dark:text-stone-400 mt-1.5 leading-relaxed" data-editable="doc-4-desc">Koleksi pilihan fashion muslimah — Koleksi Pilihan untuk Muslimah.</p>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Dokumentasi 5 -->
+                    <figure class="mb-6 break-inside-avoid rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 overflow-hidden reveal">
+                        <div class="bg-stone-100 dark:bg-stone-950">
+                            <img src="dokumentasi/Murid%20Terbaik%20dan%20IT%20Terbaik%20SMP%20IDN%20Boarding%20School.jpg" alt="Murid Terbaik dan IT Terbaik" class="w-full h-auto block hover:scale-[1.02] transition-transform duration-500">
+                        </div>
+                        <figcaption class="p-5">
+                            <h3 class="text-sm font-semibold text-stone-900 dark:text-white" data-editable="doc-5-title">Murid Terbaik &amp; IT Terbaik SMP IDN Boarding School</h3>
+                            <p class="text-xs text-stone-500 dark:text-stone-400 mt-1.5 leading-relaxed" data-editable="doc-5-desc">Penghargaan kelulusan sebagai murid terbaik dan siswa IT terbaik SMP IDN Boarding School Solo.</p>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Dokumentasi 6 -->
+                    <figure class="mb-6 break-inside-avoid rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 overflow-hidden reveal">
+                        <div class="bg-stone-100 dark:bg-stone-950">
+                            <img src="dokumentasi/Ragela%20Hijab%20-%20Busana%20Muslimah%20Elegan%20%26%20Anggun.png" alt="Ragela Hijab" class="w-full h-auto block hover:scale-[1.02] transition-transform duration-500">
+                        </div>
+                        <figcaption class="p-5">
+                            <h3 class="text-sm font-semibold text-stone-900 dark:text-white" data-editable="doc-6-title">Ragela Hijab</h3>
+                            <p class="text-xs text-stone-500 dark:text-stone-400 mt-1.5 leading-relaxed" data-editable="doc-6-desc">Busana muslimah elegan &amp; anggun — Ragela Hijab.</p>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Dokumentasi 7 -->
+                    <figure class="mb-6 break-inside-avoid rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 overflow-hidden reveal">
+                        <div class="bg-stone-100 dark:bg-stone-950">
+                            <img src="dokumentasi/Scratch%20Olympiad%202022.png" alt="Scratch Olympiad" class="w-full h-auto block hover:scale-[1.02] transition-transform duration-500">
+                        </div>
+                        <figcaption class="p-5">
+                            <h3 class="text-sm font-semibold text-stone-900 dark:text-white" data-editable="doc-7-title">Scratch Olympiad</h3>
+                            <p class="text-xs text-stone-500 dark:text-stone-400 mt-1.5 leading-relaxed" data-editable="doc-7-desc">National Game Development Competition — Juara 3 Scratch Olympiad.</p>
+                        </figcaption>
+                    </figure>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION (KONTAK) -->
+        <section id="kontak" class="py-20 sm:py-24">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8">
+                <div class="rounded-3xl bg-white dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 p-7 sm:p-12 shadow-2xs reveal">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                        
+                        <!-- Info Kontak Kiri -->
+                        <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
+                            <div>
+                                <span class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-medium">06 / Mari Berdiskusi</span>
+                                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1.5 text-stone-900 dark:text-white" data-editable="contact-heading">Punya ide proyek atau kebutuhan sistem web?</h2>
+                                <p class="text-sm text-stone-500 dark:text-stone-400 mt-3 leading-relaxed" data-editable="contact-subheading">
+                                    Saya terbuka untuk diskusi proyek freelance, pengembangan aplikasi web kustom, maupun peluang kolaborasi jangka panjang.
+                                </p>
+                            </div>
+
+                            <!-- Salin Email Cepat -->
+                            <div class="space-y-4">
+                                <div class="p-3.5 rounded-2xl bg-stone-50 dark:bg-stone-950 border border-stone-200/80 dark:border-stone-800 flex items-center justify-between gap-3">
+                                    <div class="min-w-0">
+                                        <div class="text-[11px] font-mono text-stone-400">Email Langsung (Klik Mode Edit untuk ubah)</div>
+                                        <div id="email-text" class="text-sm font-medium text-stone-900 dark:text-white truncate" data-editable="contact-email">wibowoassariy23@gmail.com</div>
+                                    </div>
+                                    <button type="button" onclick="copyEmail()" class="px-3 py-2 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-xs font-medium text-stone-700 dark:text-stone-300 hover:border-stone-300 dark:hover:border-stone-700 transition flex items-center gap-1.5 shrink-0">
+                                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                        <span id="copy-label">Salin</span>
+                                    </button>
+                                </div>
+
+                                <!-- Tautan Sosial Media -->
+                                <div class="flex flex-wrap items-center gap-2.5">
+                                    <a href="https://wa.me/6281249781394" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-stone-50 dark:bg-stone-950 border border-stone-200/80 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white transition flex items-center gap-2 text-xs font-mono" aria-label="WhatsApp">
+                                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                        <span data-editable="social-whatsapp">+62 812-4978-1394</span>
+                                    </a>
+                                    <a href="https://linkedin.com/in/wibowo-assariy/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-stone-50 dark:bg-stone-950 border border-stone-200/80 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white transition flex items-center gap-2 text-xs font-mono" aria-label="LinkedIn">
+                                        <i data-lucide="linkedin" class="w-4 h-4"></i>
+                                        <span data-editable="social-linkedin">linkedin.com/in/wibowo-assariy</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Formulir Kontak Kanan -->
+                        <div class="lg:col-span-7">
+                            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="sender-name" class="block text-xs font-medium text-stone-700 dark:text-stone-300 mb-1.5">Nama Lengkap</label>
+                                        <input type="text" id="sender-name" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-950 border border-stone-200 dark:border-stone-800 text-sm text-stone-900 dark:text-white placeholder:text-stone-400 focus:outline-none focus:border-stone-900 dark:focus:border-stone-500 transition">
+                                    </div>
+                                    <div>
+                                        <label for="sender-email" class="block text-xs font-medium text-stone-700 dark:text-stone-300 mb-1.5">Alamat Email</label>
+                                        <input type="email" id="sender-email" required placeholder="budi@perusahaan.com" class="w-full px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-950 border border-stone-200 dark:border-stone-800 text-sm text-stone-900 dark:text-white placeholder:text-stone-400 focus:outline-none focus:border-stone-900 dark:focus:border-stone-500 transition">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="sender-subject" class="block text-xs font-medium text-stone-700 dark:text-stone-300 mb-1.5">Kebutuhan Proyek</label>
+                                    <select id="sender-subject" class="w-full px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-950 border border-stone-200 dark:border-stone-800 text-sm text-stone-900 dark:text-white focus:outline-none focus:border-stone-900 dark:focus:border-stone-500 transition">
+                                        <option value="Pengembangan Web App / SaaS">Pengembangan Web App / SaaS</option>
+                                        <option value="Pembuatan E-Commerce & Integrasi API">Pembuatan E-Commerce & Integrasi API</option>
+                                        <option value="Dashboard Admin / Sistem Internal">Dashboard Admin / Sistem Internal</option>
+                                        <option value="Kolaborasi / Konsultasi Lainnya">Kolaborasi / Konsultasi Lainnya</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="sender-message" class="block text-xs font-medium text-stone-700 dark:text-stone-300 mb-1.5">Detail Singkat</label>
+                                    <textarea id="sender-message" rows="4" required placeholder="Ceritakan sedikit tentang tujuan, fitur utama, atau estimasi waktu proyek Anda..." class="w-full px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-950 border border-stone-200 dark:border-stone-800 text-sm text-stone-900 dark:text-white placeholder:text-stone-400 focus:outline-none focus:border-stone-900 dark:focus:border-stone-500 transition resize-none"></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-stone-900 dark:bg-white text-white dark:text-stone-950 text-sm font-medium hover:bg-stone-800 dark:hover:bg-stone-200 transition flex items-center justify-center gap-2">
+                                    <span>Kirim Pesan</span>
+                                    <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER MINIMALIS -->
+    <footer class="border-t border-stone-200/70 dark:border-stone-800/80 py-8">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500 dark:text-stone-400">
+            <div>
+                © <span id="current-year">2026</span> <span data-editable="footer-name">Mochammad Wibowo Assariy</span> — Software Engineer, IDN Boarding School.
+            </div>
+            <div class="font-mono text-[11px]">
+                Laravel • API Integration • IoT & Robotics
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DETAIL STUDI KASUS PROYEK -->
+    <div id="project-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-stone-950/60 backdrop-blur-xs">
+        <div class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeProjectModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white transition" aria-label="Tutup Modal">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <div id="modal-category" class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-medium">Web App</div>
+            <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-stone-900 dark:text-white mt-1.5 pr-8">Judul Proyek</h3>
+            
+            <p id="modal-summary" class="text-sm text-stone-600 dark:text-stone-300 mt-4 leading-relaxed">
+                Ringkasan proyek...
+            </p>
+
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-stone-50 dark:bg-stone-950 border border-stone-200/70 dark:border-stone-800">
+                    <div class="text-xs font-semibold text-stone-900 dark:text-white mb-1.5">Tantangan & Solusi</div>
+                    <p id="modal-solution" class="text-xs text-stone-500 dark:text-stone-400 leading-relaxed"></p>
+                </div>
+                <div class="p-4 rounded-2xl bg-stone-50 dark:bg-stone-950 border border-stone-200/70 dark:border-stone-800">
+                    <div class="text-xs font-semibold text-stone-900 dark:text-white mb-1.5">Fitur Utama</div>
+                    <ul id="modal-features" class="text-xs text-stone-500 dark:text-stone-400 space-y-1.5 list-disc list-inside"></ul>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-stone-100 dark:border-stone-800 flex flex-wrap items-center justify-between gap-4">
+                <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
+                <div class="flex items-center gap-2.5">
+                    <a id="modal-github" href="https://github.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-stone-200 dark:border-stone-700 text-xs font-medium text-stone-700 dark:text-stone-300 hover:bg-stone-50 dark:hover:bg-stone-800 transition flex items-center gap-1.5">
+                        <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                        <span>Kode Sumber</span>
+                    </a>
+                    <a id="modal-live" href="#kontak" onclick="closeProjectModal()" class="px-4 py-2 rounded-xl bg-stone-900 dark:bg-white text-white dark:text-stone-950 text-xs font-medium hover:bg-stone-800 dark:hover:bg-stone-200 transition flex items-center gap-1.5">
+                        <span>Minta Demo</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-stone-900 dark:bg-white text-white dark:text-stone-950 px-4 py-3 rounded-xl shadow-xl text-xs font-medium flex items-center gap-2.5 border border-stone-700 dark:border-stone-200">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+        <span id="toast-message">Pesan berhasil dikirim!</span>
+    </div>
+
+    <script>
+        // Inisialisasi Lucide Icons
+        lucide.createIcons();
+
+        // Set Tahun Dinamis
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // ==========================================
+        // 1. DARK MODE MANAGEMENT
+        // ==========================================
+        function initTheme() {
+            const savedTheme = localStorage.getItem('portfolio-theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+        }
+        initTheme();
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
+        }
+
+        // ==========================================
+        // 2. MOBILE MENU
+        // ==========================================
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // ==========================================
+        // 3. SCROLL REVEAL ANIMATION
+        // ==========================================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -30px 0px'
+        };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // ==========================================
+        // 4. FILTER PROYEK
+        // ==========================================
+        function filterProjects(category, btn) {
+            // Update tampilan tombol aktif
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('bg-white', 'dark:bg-stone-800', 'text-stone-900', 'dark:text-white', 'shadow-2xs');
+                b.classList.add('text-stone-600', 'dark:text-stone-400');
+            });
+            btn.classList.add('bg-white', 'dark:bg-stone-800', 'text-stone-900', 'dark:text-white', 'shadow-2xs');
+            btn.classList.remove('text-stone-600', 'dark:text-stone-400');
+
+            // Filter kartu proyek
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // ==========================================
+        // 5. MODAL DETAIL STUDI KASUS
+        // ==========================================
+        const projectDetails = [
+            {
+                category: 'E-Commerce & Integrasi Logistik Multi-Kurir',
+                title: 'Platform E-Commerce & Kalkulator Ongkir Multi-Kurir',
+                summary: 'Platform perdagangan elektronik berbasis Laravel & Filament yang telah digunakan oleh lebih dari 200 pengguna, menghadirkan pengalaman belanja lengkap dari katalog produk hingga kalkulasi ongkos kirim otomatis.',
+                solution: 'Mengintegrasikan RajaOngkir API beserta dukungan multi-ekspedisi (J&T Express, Pos Indonesia, Indah Cargo, dan Baraka) agar pelanggan dapat memilih tarif reguler maupun kargo besar secara akurat saat checkout.',
+                features: [
+                    'Kalkulasi tarif ongkir otomatis (RajaOngkir, J&T, Pos Indonesia, Indah Cargo, Baraka)',
+                    'Panel admin terpadu berbasis Filament untuk manajemen produk, pesanan, & resi',
+                    'Mendukung 200+ pengguna terdaftar dengan alur checkout yang cepat',
+                    'Perhitungan berat & dimensi paket otomatis untuk pengiriman kargo'
+                ],
+                tags: ['Laravel', 'Filament PHP', 'PHP 8.3+', 'RajaOngkir API', 'MySQL']
+            },
+            {
+                category: 'Fullstack Web & Cloud Infrastructure',
+                title: 'Ragella Web — Aplikasi Fullstack Laravel & TiDB Cloud',
+                summary: 'Aplikasi web fullstack modern yang menggabungkan fleksibilitas framework Laravel dan panel administrasi Filament dengan arsitektur deployment cloud serverless.',
+                solution: 'Mengonfigurasi koneksi aman SSL/TLS antara aplikasi Laravel di Wasmer dengan kluster database terdistribusi TiDB Cloud Serverless untuk performa query yang responsif dan skalabel.',
+                features: [
+                    'Arsitektur backend Laravel modern dengan panel kontrol Filament',
+                    'Penyimpanan data terdistribusi menggunakan TiDB Cloud Serverless',
+                    'Deployment ringan dan cepat pada platform Wasmer',
+                    'Manajemen data dinamis dengan autentikasi dan validasi terstruktur'
+                ],
+                tags: ['Laravel 13', 'Filament', 'PHP 8.4', 'TiDB Cloud Serverless', 'Wasmer']
+            },
+            {
+                category: 'Interactive Web & Personal Branding',
+                title: 'Interactive Internship Motivation Letter & Presentation Website',
+                summary: 'Website surat motivasi dan presentasi interaktif yang dirancang khusus untuk melamar posisi magang sebagai Laravel Web Developer.',
+                solution: 'Mengubah format surat lamaran statis menjadi pengalaman web interaktif bergaya slide presentasi sehingga tim rekruter dapat langsung mengeksplorasi keahlian teknis, studi kasus proyek, dan motivasi kontribusi.',
+                features: [
+                    'Navigasi slide interaktif yang responsif di desktop maupun perangkat seluler',
+                    'Penyajian ringkasan proyek Laravel & Filament secara visual',
+                    'Desain tipografi bersih untuk memudahkan pembacaan cepat oleh tim teknis',
+                    'Akses langsung ke demonstrasi proyek dan kontak kolaborasi'
+                ],
+                tags: ['HTML5', 'Tailwind CSS', 'JavaScript', 'Interactive Presentation']
+            }
+        ];
+
+        function openProjectModal(index) {
+            const data = projectDetails[index];
+            document.getElementById('modal-category').textContent = data.category;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-summary').textContent = data.summary;
+            document.getElementById('modal-solution').textContent = data.solution;
+
+            const featuresEl = document.getElementById('modal-features');
+            featuresEl.innerHTML = data.features.map(f => `<li>${f}</li>`).join('');
+
+            const tagsEl = document.getElementById('modal-tags');
+            tagsEl.innerHTML = data.tags.map(t => `<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">${t}</span>`).join('');
+
+            document.getElementById('project-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            document.getElementById('project-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Tutup modal saat klik area luar
+        document.getElementById('project-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeProjectModal();
+        });
+
+        // ==========================================
+        // 6. INTERAKSI KONTAK & SALIN EMAIL
+        // ==========================================
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3200);
+        }
+
+        function copyEmail() {
+            const email = document.getElementById('email-text').textContent.trim();
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const label = document.getElementById('copy-label');
+            label.textContent = 'Tersalin!';
+            showToast('Alamat email berhasil disalin ke clipboard');
+            setTimeout(() => {
+                label.textContent = 'Salin';
+            }, 2000);
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('sender-name').value;
+            showToast(`Terima kasih ${name}, pesan Anda telah terkirim!`);
+            e.target.reset();
+        }
+
+        // ==========================================
+        // 7. EKSPOR PDF
+        // ==========================================
+        function exportPDF() {
+            // Nonaktifkan mode gelap sementara agar hasil PDF selalu versi terang
+            const isDark = document.documentElement.classList.contains('dark');
+            const restoreTheme = () => {
+                if (isDark) document.documentElement.classList.add('dark');
+            };
+            if (isDark) document.documentElement.classList.remove('dark');
+            window.addEventListener('afterprint', restoreTheme, { once: true });
+            // Fallback jika event afterprint tidak didukung
+            setTimeout(restoreTheme, 1500);
+            window.print();
+        }
+    </script>
+</body>
+</html>
